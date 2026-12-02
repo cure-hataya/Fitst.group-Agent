@@ -16,3 +16,20 @@ __pycache__/
 .idea/
 .env
 *.egg-info/
+# 环境配置与密钥保护
+.env.*
+!.env.example
+
+# 测试缓存与日志
+.pytest_cache/
+*.log
+
+# SQLite 临时文件
+*.db-wal
+*.db-shm
+*.db-journal
+
+# 其他本地虚拟环境
+.venv_new/
+.venv312/
+.venv312/

@@ -15,3 +15,21 @@ build
 venv
 .DS_Store
 *.log
+# 保护所有子目录中的密钥
+**/.env
+**/.env.*
+!**/.env.example
+
+# 排除本地数据库及临时文件
+**/*.db
+**/*.sqlite3
+**/*.db-wal
+**/*.db-shm
+**/*.db-journal
+
+# 排除缓存和虚拟环境
+**/__pycache__
+**/.pytest_cache
+**/.venv
+**/.venv_new
+**/.venv312
