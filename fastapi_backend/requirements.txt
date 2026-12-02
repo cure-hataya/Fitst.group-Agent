@@ -1,3 +1,13 @@
-# FastAPI 后端依赖已统一到仓库根目录，避免两份清单版本漂移。
-# 单独安装时执行：python -m pip install -r fastapi_backend/requirements.txt
--r ../requirements.txt
+# Unified runtime dependencies for the integrated workbench.
+# Used by the Dockerfile and by local installs (`python -m pip install -r requirements.txt`).
+nicegui==2.24.2
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
+httpx==0.29.0
+openai==3.60.0
+python-dotenv==1.2.4
+python-multipart==0.0.34
+pillow>=10.0
+pybind11>=2.12
+setuptools>=68
