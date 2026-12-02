@@ -7,24 +7,21 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 
-from response_service import success_response, error_response
+from .response_service import success_response, error_response
+
+from .duplicate_service import find_duplicate
 
 
-from duplicate_service import find_duplicate
+from .validation_service import validate_expense, validate_expense_date
 
 
-from validation_service import validate_expense, validate_expense_date
-
-
-
-from category_service import normalize_category, STANDARD_CATEGORIES
+from .category_service import normalize_category, STANDARD_CATEGORIES
 
 
 
-from llm_service import parse_bill, validate_query, get_llm_error_message
+from .llm_service import parse_bill, validate_query, get_llm_error_message
 
-from llm_service import parse_query as llm_parse_query
-
+from .llm_service import parse_query as llm_parse_query
 
 
 
@@ -40,7 +37,7 @@ _ROOT = Path(__file__).resolve().parent.parent
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
-import repository  # SQLite 持久化层
+from . import repository
 import database_manager as db  # 共享的聚合入口（优先 C++ 扩展）
 
 # OCR/ASR 是独立模块，按需导入；缺失时相关接口返回明确错误而不是让服务起不来
@@ -174,6 +171,12 @@ def add_record(
 
         response = success_response("添加成功", new_record)
         response["record"] = new_record
+
+        # 检查预算是否超支
+        warning = db.check_budget(category)
+
+        if warning:
+            response["warning"] = warning
 
         return response
 
@@ -351,8 +354,40 @@ def parse_query(text: str):
     period = "all"
     start = None
     end = None
+    weekday_match = re.search(
+        r"(本周|这周|上周)(?:星期|周)?(一(?!共)|[二三四五六日天])(?:\s*(?:到|至|—|-|~)\s*(?:星期|周)?([一二三四五六日天]))?",
+        text
+    )
 
-    if "上个月" in text or "上月" in text:
+    if weekday_match:
+        weekdays = {
+            "一": 0,
+            "二": 1,
+            "三": 2,
+            "四": 3,
+            "五": 4,
+            "六": 5,
+            "日": 6,
+            "天": 6
+        }
+
+        week_start = today - timedelta(days=today.weekday())
+
+        if weekday_match.group(1) == "上周":
+            week_start -= timedelta(days=7)
+
+        start = week_start + timedelta(
+            days=weekdays[weekday_match.group(2)]
+        )
+        if weekday_match.group(3):
+            end = week_start + timedelta(
+                days=weekdays[weekday_match.group(3)]
+            )
+        else:
+            end = start
+        period = "week"
+
+    elif "上个月" in text or "上月" in text:
         period = "month"
         this_month = today.replace(day=1)
         prev_end = this_month - timedelta(days=1)
@@ -730,21 +765,52 @@ def build_query_response(query, source: str):
     return response
 
 
+
 @app.post("/llm/query")
 def query_llm(record: TextRecord):
-    if not record.text.strip():
-        raise HTTPException(status_code=400, detail="查询内容不能为空")
+    text = record.text.strip()
 
+    if not text:
+        raise HTTPException(
+            status_code=400,
+            detail="查询内容不能为空"
+        )
+
+    # 明确的时间表达优先使用本地规则解析
+    local_time_keywords = (
+        "今天", "今日",
+        "昨天", "昨日",
+        "前天", "大前天",
+        "本周", "这周", "上周",
+        "本月", "这个月",
+        "上个月", "上月"
+    )
+
+    if any(keyword in text for keyword in local_time_keywords):
+        return build_query_response(
+            parse_query(text),
+            source="local-rule"
+        )
+
+    # 大模型不可用时，使用本地规则兜底
     if not _llm_available():
-        # 离线降级：本地规则解析时间/类别/口径，金额依然由本地聚合计算
-        return build_query_response(parse_query(record.text), "local-rule")
+        return build_query_response(
+            parse_query(text),
+            source="local-rule"
+        )
 
+    # 其他复杂问题继续交给大模型
     try:
-        query = llm_parse_query(record.text)
-    except Exception as e:
-        raise HTTPException(status_code=502, detail=get_llm_error_message(e))
+        query = llm_parse_query(text)
 
-    return build_query_response(query, "llm")
+    except Exception as e:
+        raise HTTPException(
+            status_code=502,
+            detail=get_llm_error_message(e)
+        )
+
+    return build_query_response(query, source="llm")
+
 
 
 def generate_query_answer(query, result, count):
