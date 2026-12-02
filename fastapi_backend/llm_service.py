@@ -30,7 +30,10 @@ def ask_llm(text, system_prompt=None):
 
     client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url=os.getenv(
+            "DASHSCOPE_BASE_URL",
+            "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        ),
         timeout=30.0,
         max_retries=1
     )
