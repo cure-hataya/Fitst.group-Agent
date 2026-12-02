@@ -31,7 +31,7 @@ env.setdefault("BACKEND_USE_OCR", "1")
 
 COMMANDS = [
     [
-        sys.executable, "-m", "uvicorn", "main:app",
+        sys.executable, "-m", "uvicorn","fastapi_backend.main:app",
         "--app-dir", str(ROOT / "fastapi_backend"),
         "--host", "0.0.0.0", "--port", "8001",
     ],
