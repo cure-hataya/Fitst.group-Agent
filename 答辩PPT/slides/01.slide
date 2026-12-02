@@ -1,0 +1,25 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+        <Box style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 12, background: '#0E3F8C' }} />
+        <Box style={{ position: 'absolute', top: 12, left: 0, width: '100%', height: 340, background: '#F0F5FC' }} />
+        <Box style={{ position: 'relative', zIndex: 1, paddingTop: 30 }}>
+            <Text style={{ fontSize: 18, color: '#3D7BD9', fontWeight: 'bold', letterSpacing: 2 }}>方向一 · 选题 A · 智能应用考核答辩</Text>
+            <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#0E3F8C', marginTop: 18, lineHeight: 1.2 }}>个人记账与消费分析</Text>
+            <Text style={{ fontSize: 56, fontWeight: 'bold', color: '#0E3F8C', lineHeight: 1.2 }}>AI 助手</Text>
+            <Text style={{ fontSize: 22, color: '#4A5568', marginTop: 20 }}>Personal Finance Assistant with LLM · OCR · SQLite</Text>
+            <Box style={{ width: 300, height: 4, background: '#1E4FA8', marginTop: 26 }} />
+            <Text style={{ fontSize: 20, color: '#1A2230', marginTop: 24 }}>一句话记账 · 小票识别 · 自动分类统计 · 自然语言查账</Text>
+        </Box>
+        <Box style={{ position: 'absolute', top: 410, left: 60, right: 60, flexDirection: 'row', gap: 12 }}>
+            {['一句话记账', '小票 / 语音识别', '草稿确认入库', '自动分类统计', '自然语言查账'].map((t, i) => (
+                <Box key={i} style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 8px', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', textAlign: 'center' }}>{t}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 20, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Text style={{ fontSize: 16, color: '#475569' }}>答辩人：cure-hataya（项目总负责） · 团队 5 人</Text>
+            <Text style={{ fontSize: 16, color: '#475569' }}>2026 年 12 月</Text>
+        </Box>
+    </Box>
+</Slide>

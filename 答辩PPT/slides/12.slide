@@ -1,0 +1,33 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>OCR / ASR 模块设计与后续规划</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 22 }} />
+        <Box style={{ flexDirection: 'row', gap: 22, height: 500 }}>
+            <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 20px' }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 12 }}>识别链路（项目文档 · 1.5）</Text>
+                <Text style={{ fontSize: 16, color: '#334155', lineHeight: 1.6 }}>图片：EXIF 转正 → 长边缩至 2000px → JPEG 质量 88 → Base64 → 视觉模型 JSON → 校验 → 统一字段<br /><br />语音：Base64 → 语音模型转写 → 文本模型抽字段 → 统一字段</Text>
+                <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.5, marginTop: 8 }}>输出：金额 / 日期 / 类别 / 商户 / 备注 / 置信度，前端生成可编辑草稿，确认后才入库。</Text>
+                <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.5, marginTop: 8 }}>模型：qwen3-vl-plus（视觉）、qwen3-asr-flash（语音）、qwen-plus（抽字段）。图片 8MB / 音频 20MB 前置拦截；无 Key 返回 NO_KEY。</Text>
+                <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.5, marginTop: 8 }}>演示素材：expense_demo/demo_data/ 提供小票 / 语音与 31 笔 CSV；导入脚本 import_demo_csv.py。</Text>
+            </Box>
+            <Box style={{ width: 430, gap: 12 }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 2 }}>后续规划（README · 后续规划）</Text>
+                {[
+                    ['01', '多步查询', '跨时间段、多分类对比的复合问题拆步执行后汇总。'],
+                    ['02', '自定义分类', '界面增删改分类规则，记录个人常用分类。'],
+                    ['03', '拓展入口', '尝试微信小程序或即时通讯机器人，现场快速记账。'],
+                    ['04', '本地模型', '调研小参数模型本地解析，作为云端接口备选。'],
+                ].map((item, idx) => (
+                    <Box key={idx} style={{ background: idx % 2 === 0 ? '#F0F5FC' : '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '12px 18px', height: 95, justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>{item[0]}　{item[1]}</Text>
+                        <Text style={{ fontSize: 15, color: '#334155', lineHeight: 1.45, marginTop: 4 }}>{item[2]}</Text>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#0E3F8C' }}>12 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

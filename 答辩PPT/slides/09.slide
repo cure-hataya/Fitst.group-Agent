@@ -1,0 +1,33 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>验证结果：评审可按文档从零复现</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 22 }} />
+        <Box style={{ height: 400 }}>
+            <Table
+                style={{ width: '100%', height: '100%' }}
+                defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230' }}
+                defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+                cells={[
+                    [
+                        { text: '验证项', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                        { text: '结果', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                        { text: '复现方式 / 关键事实', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                    ],
+                    ['语法与编译', '通过', 'compileall 全通过；setup.py build_ext --inplace 生成 C++ 扩展'],
+                    [{ text: '离线端到端回归', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '23 / 23 通过', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#F7F9FC' } } }, { text: '健康、记账查重/force、四种统计、两个需求例句、OCR 降级与确认、SQLite 持久化', cellStyle: { background: { color: '#F7F9FC' } } }],
+                    ['补充测试', '通过', 'test_llm_errors（502 分支）、test_db（临时库）、test_stats（无 C++ 回退）'],
+                    [{ text: '真实双进程 HTTP', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '8080 / 8001 均 200', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'python run_all.py；完成记账 → 统计 → 查账 → OCR 降级闭环', cellStyle: { background: { color: '#F7F9FC' } } }],
+                    ['Docker 容器', 'healthy', 'docker compose up -d；容器内 C++ 编译、双端口健康、命名卷重启保留数据'],
+                    [{ text: '演示数据', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '31 / 31 导入', textStyle: { bold: true, color: '#1E4FA8' }, cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'python expense_demo/demo_data/import_demo_csv.py，无需自行构造数据', cellStyle: { background: { color: '#F7F9FC' } } }],
+                ]}
+            />
+        </Box>
+        <Box style={{ marginTop: 16, background: '#E8EFF8', borderRadius: 8, padding: '13px 24px', height: 60, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>一键复现：python run_all.py → 工作台 :8080 、接口文档 :8001/docs；密钥通过环境变量注入，仓库中只有占位模板。</Text>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>09 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

@@ -1,0 +1,22 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>项目概述：从繁琐填表到一句话记账</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 28 }} />
+        <Box style={{ background: '#F7F9FC', borderRadius: 10, padding: '28px 32px', height: 470 }}>
+            <Text style={{ fontSize: 23, color: '#1A2230', lineHeight: 1.65 }}>
+                传统记账软件要求用户逐笔选择分类、填写金额，一笔消费要五六次点击，几周之后就没人再打开；而用户真正想知道的往往不是流水本身，是<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>「这个月吃饭花了多少」「哪里超支了」</span>这类问题。本项目面向希望低成本坚持记账、快速看清钱花在哪里的个人用户，把<span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>「录入 — 统计 — 查询」</span>串成一条闭环：用户说一句话或拍一张小票即可完成记账，系统自动提取金额、归类并写入 SQLite；随后可用自然语言查账，并通过日 / 周 / 月 / 年图表查看消费结构。交互使用 NiceGUI，全部写在 Python 中，界面左侧提供「对话 / 分析台 / 账单管理」切换。项目明确不做用户系统、多用户、导出与预算管理，把有限的精力集中在三项必做功能的真实可用与工程规范上。
+            </Text>
+            <Box style={{ height: 24 }} />
+            <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.6 }}>
+                技术基线上采用大模型 API + OCR / 视觉模型 + SQLite + 简单图表：模型只负责把自然语言解析成结构化字段或查询条件，<span style={{ fontWeight: 'bold', color: '#0E3F8C' }}>金额、笔数、排行全部由本地计算</span>，避免模型凭印象作答导致数据不可信。
+            </Text>
+        </Box>
+        <Box style={{ marginTop: 20, background: '#E8EFF8', borderRadius: 8, padding: '14px 24px', height: 62, justifyContent: 'center' }}>
+            <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>结论：把模糊的记账需求收敛为一条可运行、可复现、以数据库为准的端到端链路。</Text>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>03 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

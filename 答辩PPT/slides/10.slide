@@ -1,0 +1,49 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>数据库与持久化：所有数字以账本为准</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 22 }} />
+        <Box style={{ flexDirection: 'row', gap: 22, height: 500 }}>
+            <Box style={{ width: 700 }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 10 }}>transactions 账单表（README 数据库设计）</Text>
+                <Box style={{ height: 390 }}>
+                    <Table
+                        style={{ width: '100%', height: '100%' }}
+                        defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#1A2230' }}
+                        defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+                        cells={[
+                            [
+                                { text: '字段', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                                { text: '类型', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                                { text: '说明', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                            ],
+                            ['id', 'INTEGER', 'PRIMARY KEY AUTOINCREMENT，唯一标识'],
+                            [{ text: 'amount', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'REAL', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '消费金额，NOT NULL', cellStyle: { background: { color: '#F7F9FC' } } }],
+                            ['category', 'TEXT', '统一类别（餐饮 / 交通 / 购物等）'],
+                            [{ text: 'merchant', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'TEXT', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '商户名称，来自 OCR / LLM 识别', cellStyle: { background: { color: '#F7F9FC' } } }],
+                            ['trans_time', 'TEXT', '消费发生时间，如 2026-11-29 12:00'],
+                            [{ text: 'created_at', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'TEXT', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '入库时间，默认本地 now', cellStyle: { background: { color: '#F7F9FC' } } }],
+                        ]}
+                    />
+                </Box>
+                <Text style={{ fontSize: 16, color: '#4A5568', marginTop: 8 }}>另有 budgets 表（category / month_limit）用于预算设定；NL2SQL 只放行 SELECT 并拦截写操作关键字。</Text>
+            </Box>
+            <Box style={{ flex: 1, gap: 14 }}>
+                {[
+                    ['统一写入口', '所有接口写入经 repository.py 落到 transactions；不再使用内存 records。'],
+                    ['路径可覆盖', '默认 finance.db（已 gitignore）；FINANCE_DB_PATH 可覆盖，容器指向 /app/data/finance.db。'],
+                    ['数字本地算', '模型只把自然语言解析成查询条件；总额、笔数、排行由 SQL / Python 聚合。'],
+                    ['迁移低成本', '换 MySQL / PostgreSQL 只需替换 repository.py，前端接口契约保持不变。'],
+                ].map((item, idx) => (
+                    <Box key={idx} style={{ background: idx % 2 === 0 ? '#F0F5FC' : '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '14px 18px', height: 110, justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>{item[0]}</Text>
+                        <Text style={{ fontSize: 15, color: '#334155', lineHeight: 1.5, marginTop: 6 }}>{item[1]}</Text>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#0E3F8C' }}>10 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

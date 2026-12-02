@@ -1,0 +1,42 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>问题与解决：逐条定位、逐条验证</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 22 }} />
+        <Box style={{ flexDirection: 'row', gap: 20, height: 120 }}>
+            {[
+                ['34', '项缺陷与缺口修复', '#0E3F8C'],
+                ['23 / 23', '离线回归全部通过', '#1E4FA8'],
+                ['20', '步 Docker 镜像构建成功', '#2E63BC'],
+            ].map((item, idx) => (
+                <Box key={idx} style={{ flex: 1, background: item[2], borderRadius: 10, padding: '14px 24px', justifyContent: 'center' }}>
+                    <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#FFFFFF' }}>{item[0]}</Text>
+                    <Text style={{ fontSize: 17, color: '#E8EFF8', marginTop: 2 }}>{item[1]}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Text style={{ fontSize: 19, color: '#4A5568', marginTop: 14, marginBottom: 10 }}>代表性问题：从现象、根因到修复的闭环</Text>
+        <Box style={{ height: 330 }}>
+            <Table
+                style={{ width: '100%', height: '100%' }}
+                defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#1A2230' }}
+                defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+                cells={[
+                    [
+                        { text: '问题现象', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                        { text: '根因', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                        { text: '修复方式', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                        { text: '验证', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                    ],
+                    ['跨日查重误判：昨天午餐被今天午餐拦截 409', '查重用今天、写入才解析日期', '查重与入库统一使用解析出的 expense_date', '两次提交均 200'],
+                    [{ text: '类别三套体系并存，输出不一致', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '前端 8 类 / OCR 10 类 / 后端 8 类', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '新增 categories.py 单一来源，边界处归一化', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '教育→学习、居住→生活一致', cellStyle: { background: { color: '#F7F9FC' } } }],
+                    ['无 Key 时 OCR 返回 MODEL_ERROR', '占位字符串使 available() 误判已配置', '新增 sk- 前缀且长度 > 12 的校验，统一 NO_KEY', '无 Key 稳定降级不发起请求'],
+                    [{ text: '镜像只含前端、部署配置缺失', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'Dockerfile 只 COPY 三个 py 文件', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '重写全模块镜像 + C++ 编译 + 双端口 + 命名卷', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '容器内双端口 healthy、数据重启保留', cellStyle: { background: { color: '#F7F9FC' } } }],
+                ]}
+            />
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>08 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

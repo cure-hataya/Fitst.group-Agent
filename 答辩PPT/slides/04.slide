@@ -1,0 +1,35 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>功能清单：三项必做全部打通</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 26 }} />
+        <Box style={{ flexDirection: 'row', gap: 20, height: 452 }}>
+            {[
+                ['01', '自然语言记账 + OCR 录入', '录入', '一句话记账（「午饭 25，和同事 AA」）与裸数字解析；上传小票 / 支付截图经视觉模型识别金额、商户、时间；草稿弹窗可确认或修正后再入库。', '验证：POST /add/text 与 /ocr/confirm，浏览器上传演示小票'],
+                ['02', '消费自动分类与统计', '统计', '统一八类标准体系（餐饮 / 交通 / 购物等），别名在边界处归一化；按类别、按日 / 周 / 月 / 年维度统计，柱状图、环形图、趋势折线图同步刷新。', '验证：/api/stats 四种周期返回 200，图表随筛选更新'],
+                ['03', '自然语言查账', '查账', '解析「上个月」「吃饭」「哪类花得最多」等口语条件，真正映射时间范围与类别；金额、笔数、排行、环比均由本地 SQL / Python 聚合，不让模型自由回答数字。', '验证：两个需求例句答出与数据库一致的金额'],
+            ].map((item, idx) => (
+                <Box key={idx} style={{ flex: 1, background: idx === 0 ? '#E8EFF8' : '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '20px 22px', justifyContent: 'space-between' }}>
+                    <Box>
+                        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                            <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#3D7BD9' }}>{item[0]}</Text>
+                            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1E4FA8', marginLeft: 6 }}>{item[2]}</Text>
+                        </Box>
+                        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', marginTop: 10, lineHeight: 1.35 }}>{item[1]}</Text>
+                        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6, marginTop: 14 }}>{item[3]}</Text>
+                    </Box>
+                    <Box style={{ background: '#FFFFFF', borderRadius: 6, padding: '10px 12px', marginTop: 12 }}>
+                        <Text style={{ fontSize: 15, color: '#1E4FA8', lineHeight: 1.5 }}>{item[4]}</Text>
+                    </Box>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ marginTop: 20, background: '#0E3F8C', borderRadius: 8, padding: '14px 26px', height: 66, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>三项必做功能全部落地，达到基本要求；预算设定属于可选扩展，不在本次范围内。</Text>
+            <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#FFC107' }}>3 / 3</Text>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>04 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

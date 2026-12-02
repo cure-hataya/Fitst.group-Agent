@@ -1,0 +1,27 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>运行与部署：本地一键启动，容器完整复现</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 22 }} />
+        <Box style={{ flexDirection: 'row', gap: 22, height: 270 }}>
+            <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 20px' }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 10 }}>本地启动（README · 运行）</Text>
+                <Text style={{ fontSize: 16, color: '#334155', lineHeight: 1.6 }}>python -m pip install -r requirements.txt<br />python setup.py build_ext --inplace　# 可选<br />python run_all.py<br />工作台 :8080　·　接口文档 :8001/docs</Text>
+                <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.5, marginTop: 10 }}>纯演示：python app.py（零网络请求）；建空账本：python db_init.py。密钥放 .env，仓库只有占位模板。</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 20px' }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 10 }}>容器部署（README · Docker）</Text>
+                <Text style={{ fontSize: 16, color: '#334155', lineHeight: 1.6 }}>docker compose up --build -d<br />docker compose logs -f<br />docker compose down　/　down -v</Text>
+                <Text style={{ fontSize: 15, color: '#475569', lineHeight: 1.5, marginTop: 10 }}>命名卷 ledger-data → /app/data，重启保留账本；全模块镜像含 C++ 扩展；受限网络可传 BUILD_PROXY / PIP_INDEX_URL。</Text>
+            </Box>
+        </Box>
+        <Box style={{ marginTop: 14, background: '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 10, padding: '16px 20px', height: 200 }}>
+            <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 8 }}>接入后端的接口契约（README · 接入后端）</Text>
+            <Text style={{ fontSize: 16, color: '#334155', lineHeight: 1.55 }}>GET　/api/stats?period=month&anchor=2026-11-21<br />POST /llm/query　　　Body: text=查询语句<br />POST /ocr/recognize　multipart: file=&lt;小票图片&gt;<br />POST /ocr/transcribe　multipart: file=&lt;语音&gt;<br />POST /ocr/confirm　　Body: item, money, category, date</Text>
+        </Box>
+        <Text style={{ fontSize: 15, color: '#475569', marginTop: 8 }}>开关：BACKEND_USE_STATS / CHAT / OCR；无 Key 走 local-rule / NO_KEY；无鉴权勿暴露公网，密钥仅 .env 注入。</Text>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#0E3F8C' }}>11 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

@@ -1,0 +1,44 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>系统架构：前后端解耦的五层结构</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 24 }} />
+        <Box style={{ flexDirection: 'row', gap: 24, height: 510 }}>
+            <Box style={{ width: 560, gap: 12 }}>
+                {[
+                    ['前端 · NiceGUI + ECharts', '8080 对话 / 分析台 / 账单管理，单页工作台'],
+                    ['适配层 · backend.py', '开关、请求构造、响应解析、MIME 归一化'],
+                    ['后端 · FastAPI + Uvicorn', '8001 端口，15 路径 / 16 操作，本地规则与校验'],
+                    ['持久化 · repository.py + SQLite', 'transactions 表，FINANCE_DB_PATH 可覆盖'],
+                    ['加速 · C++ / pybind11', '分类聚合优先 C++，未编译自动回退 Python'],
+                ].map((item, idx) => (
+                    <Box key={idx} style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 8, padding: '13px 20px', height: 84, justifyContent: 'center' }}>
+                        <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>{item[0]}</Text>
+                        <Text style={{ fontSize: 15, color: '#334155', marginTop: 5 }}>{item[1]}</Text>
+                    </Box>
+                ))}
+                <Text style={{ fontSize: 15, color: '#475569', textAlign: 'center', marginTop: 2 }}>部署：Dockerfile + Compose 全模块镜像 · 双端口 · 命名数据卷</Text>
+            </Box>
+            <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '20px 18px' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 14 }}>智能能力与数据流</Text>
+                {[
+                    ['01', '输入与识别', '文本 / 小票 / 语音；qwen-plus / qwen3-vl / qwen3-asr，无 Key 走本地规则'],
+                    ['02', '结构化条件', '金额 · 类别 · 商户 · 日期 · 时间范围；模型只解析，不产出数字'],
+                    ['03', '本地计算', '总额 · 笔数 · 排行 · 环比均由 SQL / Python 聚合，模型不碰数字'],
+                    ['04', '消费端输出', '/api/stats → ECharts 三图；/llm/query → 中文答复'],
+                ].map((item, idx) => (
+                    <Box key={idx}>
+                        <Box style={{ background: idx % 2 === 0 ? '#E8EFF8' : '#FFFFFF', border: '1px solid #D6DCE5', borderRadius: 8, padding: '10px 14px', height: 76, justifyContent: 'center' }}>
+                            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>{item[0]}　{item[1]}</Text>
+                            <Text style={{ fontSize: 14, color: '#334155', lineHeight: 1.4, marginTop: 4 }}>{item[2]}</Text>
+                        </Box>
+                        {idx < 3 ? <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#3D7BD9', textAlign: 'center', height: 20, lineHeight: 1.2 }}>↓</Text> : null}
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>05 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

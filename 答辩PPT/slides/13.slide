@@ -1,0 +1,51 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>团队分工与未完成事项</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 22 }} />
+        <Box style={{ flexDirection: 'row', gap: 22, height: 500 }}>
+            <Box style={{ width: 700 }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 12 }}>分工依据 Git 提交历史归纳（5 人）</Text>
+                <Box style={{ height: 450 }}>
+                    <Table
+                        style={{ width: '100%', height: '100%' }}
+                        defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#1A2230' }}
+                        defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+                        cells={[
+                            [
+                                { text: '成员', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                                { text: '主要职责', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                                { text: '对应模块', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#0E3F8C' } } },
+                            ],
+                            ['cure-hataya', '总负责、方案与全链路整合、文档与演示数据', 'run_all.py · repository.py · 文档'],
+                            [{ text: 'Tomaka729', cellStyle: { background: { color: '#F7F9FC' } } }, { text: '前端界面（NiceGUI 工作台与图表）', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'app.py · demo_data.py', cellStyle: { background: { color: '#F7F9FC' } } }],
+                            ['ZZ315416', 'OCR / ASR 识别模块', 'OCR/ocr.py（图片与语音、结构化草稿）'],
+                            [{ text: 'Cyanova2', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'SQLite 持久化、C++ 统计与部署配置', cellStyle: { background: { color: '#F7F9FC' } } }, { text: 'database_manager.py · Dockerfile', cellStyle: { background: { color: '#F7F9FC' } } }],
+                            ['zheng26-rgb', 'FastAPI 后端与接口文档', 'fastapi_backend/ · API.md'],
+                        ]}
+                    />
+                </Box>
+            </Box>
+            <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 20px' }}>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 14 }}>未完成的部分及原因</Text>
+                <Box style={{ gap: 14 }}>
+                    {[
+                        ['时段统计精度', '未解析「中午 / 晚上 / 几点」，日视图小时分桶集中，后续可补时间词解析。'],
+                        ['非功能项', '无登录鉴权、多用户、导出与预算管理，属选题边界内明确不做。'],
+                        ['OCR 两项缺口', '未做商品逐行结构化解析；依赖云端模型，无离线 OCR，均为控制工作量与部署成本的取舍。'],
+                        ['可选交付物', '在线 Demo 地址为可选项，不影响必做项达标。'],
+                        ['版本与提交状态', '全链路正式版与文档整合已推送远程 main；本地与远程保持一致。'],
+                    ].map((item, idx) => (
+                        <Box key={idx}>
+                            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#1E4FA8' }}>{item[0]}</Text>
+                            <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5, marginTop: 4 }}>{item[1]}</Text>
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#0E3F8C' }}>13 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

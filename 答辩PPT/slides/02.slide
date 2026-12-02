@@ -1,0 +1,33 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>目录</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 28 }} />
+        <Box style={{ flexDirection: 'row', gap: 32, height: 520 }}>
+            <Box style={{ width: 300, background: '#0E3F8C', borderRadius: 10, padding: 28, justifyContent: 'space-between' }}>
+                <Text style={{ fontSize: 30, color: '#FFFFFF', fontWeight: 'bold', lineHeight: 1.5 }}>从需求<br />到可运行<br />再到可复现</Text>
+                <Text style={{ fontSize: 16, color: '#C9D9F0', lineHeight: 1.6 }}>一条端到端链路<br />贯穿本次答辩</Text>
+            </Box>
+            <Box style={{ flex: 1, gap: 16 }}>
+                {[
+                    ['01', '项目概述', '场景痛点、定位与选题边界，一句话说清项目价值'],
+                    ['02', '功能与设计', '三项必做功能、系统分层架构与核心数据流'],
+                    ['03', '工程实现', '统一持久化、离线降级、草稿两段式等关键取舍'],
+                    ['04', '问题与验证', '34 项修复闭环、端到端验证与容器复现结果'],
+                    ['05', '分工与规划', '五人协作分工、未完成事项与后续迭代方向'],
+                ].map((item, idx) => (
+                    <Box key={idx} style={{ flexDirection: 'row', alignItems: 'center', gap: 22, background: idx % 2 === 0 ? '#F0F5FC' : '#F7F9FC', borderRadius: 8, padding: '16px 22px', height: 90 }}>
+                        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#3D7BD9', width: 70 }}>{item[0]}</Text>
+                        <Box style={{ flex: 1 }}>
+                            <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#1A2230' }}>{item[1]}</Text>
+                            <Text style={{ fontSize: 17, color: '#6B7686', marginTop: 6 }}>{item[2]}</Text>
+                        </Box>
+                    </Box>
+                ))}
+            </Box>
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>02 / 14</Text>
+        </Box>
+    </Box>
+</Slide>

@@ -1,0 +1,36 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '56px 60px', fontFamily: 'Microsoft YaHei' }}>
+    <Box style={{ width: '100%', height: '100%' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#0E3F8C' }}>关键设计：支撑可复现的六个取舍</Text>
+        <Box style={{ width: '100%', height: 3, background: '#1E4FA8', marginTop: 12, marginBottom: 24 }} />
+        <Box style={{ flexDirection: 'row', gap: 20, height: 240 }}>
+            {[
+                ['01', '统一持久化', '所有写入经 repository.py 落到 transactions 表，FINANCE_DB_PATH 可覆盖；重启、换环境数据仍在。'],
+                ['02', '离线优先降级', '无 Key 时 /llm/* 走 local-rule、OCR 返回 NO_KEY，任何路径都不在缺 Key 时发起 AI 请求。'],
+                ['03', '草稿—确认两段式', '识别只返回可编辑草稿；用户确认后才入库，并做金额 / 日期校验与查重，force 显式放行。'],
+            ].map((item, idx) => (
+                <Box key={idx} style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 20px' }}>
+                    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#3D7BD9' }}>{item[0]}</Text>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', marginTop: 6 }}>{item[1]}</Text>
+                    <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6, marginTop: 12 }}>{item[2]}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, marginTop: 20, height: 240 }}>
+            {[
+                ['04', '统一类别体系', '根目录 categories.py 是类别 / 别名 / 配色的唯一来源，OCR、前端、入库、统计全部引用。'],
+                ['05', '数字与文本分离', '模型只输出查询条件；总额、笔数、排行、环比由 SQL / Python 算，避免模型凭印象作答。'],
+                ['06', 'C++ 可选加速', '聚合统一走 sum_by_category()：编译了扩展则 C++ 计算，未编译自动回退 Python，功能不中断。'],
+            ].map((item, idx) => (
+                <Box key={idx} style={{ flex: 1, background: idx === 1 ? '#E8EFF8' : '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '18px 20px' }}>
+                    <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#3D7BD9' }}>{item[0]}</Text>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', marginTop: 6 }}>{item[1]}</Text>
+                    <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6, marginTop: 12 }}>{item[2]}</Text>
+                </Box>
+            ))}
+        </Box>
+        <Box style={{ position: 'absolute', bottom: 6, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text style={{ fontSize: 14, color: '#475569' }}>个人记账工作台 · 答辩</Text>
+            <Text style={{ fontSize: 14, color: '#1E4FA8' }}>07 / 14</Text>
+        </Box>
+    </Box>
+</Slide>
