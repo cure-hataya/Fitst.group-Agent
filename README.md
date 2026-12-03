@@ -32,7 +32,7 @@
 3. **统计与查账**：分析台切换日/周/月/年观察三类图表；对话页输入「上个月吃饭花了多少」「这个月哪类花得最多」，答案中的金额应与数据库聚合结果一致。
 4. **OCR / 语音录入**：在页面上传 `expense_demo/demo_data/` 中的小票图片或语音，检查弹出的可编辑草稿；确认后经 `/ocr/confirm` 入库。未配置 Key 时会看到明确的降级提示。
 5. **演示数据**：`python expense_demo/demo_data/import_demo_csv.py` 可把示例账单一次性导入账本（31 笔），详见同目录《演示数据使用说明.md》。
-6. **自动化测试**：`python test_db.py`、`python test_stats.py`、`python fastapi_backend/test_llm_errors.py` 分别覆盖数据库、聚合与接口异常分支；完整方案与问题记录见 [项目文档.md](项目文档.md)。
+6. **自动化测试**：`python test_db.py`、`python test_stats.py`、`python fastapi_backend/test_llm_errors.py` 分别覆盖数据库、聚合与接口异常分支；后端查账另有三个专项脚本（需先启动后端）：`python fastapi_backend/query_smoke_check.py`（10 项基础查询）、`python fastapi_backend/query_error_check.py`（5 项异常输入）、`python fastapi_backend/query_amount_check.py`（7 项金额准确性），共 22 项全部通过；完整方案与问题记录见 [项目文档.md](项目文档.md)。
 
 ## 技术栈与架构简述
 
@@ -96,7 +96,7 @@ docker compose down -v       # 连同账本数据一并清空
 
 - **端口**：`8080` 为 NiceGUI 工作台，`8001` 为 FastAPI / OCR / ASR 接口。宿主机端口如需调整，直接改 `docker-compose.yml` 的 `ports` 映射即可。
 - **数据持久化**：账本放在命名卷 `ledger-data`，映射到容器 `/app/data`（内含 `finance.db`），容器重建后数据仍在；不配置卷则重启会丢数据。
-- **密钥**：在项目根目录 `.env` 中设置 `DASHSCOPE_API_KEY`，Compose 自动读取；文件不存在时以本地规则模式启动，不会报错。
+- **密钥与模型地址**：在项目根目录 `.env` 中设置 `DASHSCOPE_API_KEY`；可选 `DASHSCOPE_BASE_URL` 指定兼容 OpenAI 接口的模型服务地址（默认 `https://dashscope.aliyuncs.com/compatible-mode/v1`）。Compose 自动读取，文件不存在时以本地规则模式启动，不会报错。
 - 构建时可覆盖时区：`docker build --build-arg TZ=Asia/Shanghai -t ledger-workbench .`。
 - 受限网络（需代理 / pip 源慢）时可选构建参数，默认行为与普通网络一致：`docker build --build-arg BUILD_PROXY=http://host.docker.internal:51773 --build-arg PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple -t ledger-workbench .`（端口按实际代理调整）。
 
@@ -104,7 +104,8 @@ docker compose down -v       # 连同账本数据一并清空
 
 ```bash
 docker run --rm --init -p 8080:8080 -p 8001:8001 \
-  -v ledger-data:/app/data -e DASHSCOPE_API_KEY= ledger-workbench
+  -v ledger-data:/app/data -e DASHSCOPE_API_KEY= \
+  -e DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 ledger-workbench
 ```
 
 该应用没有登录鉴权，不要把实例直接暴露到公网。
@@ -147,6 +148,14 @@ export BACKEND_USE_OCR=1          # 启用小票 / 语音上传
 python app.py
 ```
 
+后端模型服务地址为可选项，写入项目根目录 `.env`（或 `fastapi_backend/.env.example` 复制而来）即可覆盖默认 DashScope 兼容接口：
+
+```bash
+export DASHSCOPE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+```
+
+只需单独启动后端时，在项目根目录执行：`python -m uvicorn fastapi_backend.main:app --port 8001`。
+
 当前契约（已与 FastAPI 实际接口对齐）：
 
 ```text
@@ -188,11 +197,13 @@ POST {BASE_URL}/ocr/confirm        Body: {"item","money","category","date"}
 ├── fastapi_backend/
 │   ├── main.py               # 全部 REST 接口、本地规则解析与计算
 │   ├── repository.py         # SQLite 持久化层（records ↔ transactions 表）
-│   ├── llm_service.py        # 通义千问结构化解析（需 DASHSCOPE_API_KEY）
+│   ├── llm_service.py        # 通义千问结构化解析（需 DASHSCOPE_API_KEY，BASE_URL 可覆盖）
 │   ├── category_service.py / validation_service.py     # 类别归一与金额/日期校验
 │   ├── duplicate_service.py / response_service.py      # 查重与统一响应
-│   ├── API.md / openapi.json # 接口文档
-│   └── .env.example          # 密钥模板
+│   ├── query_smoke_check.py / query_error_check.py / query_amount_check.py
+│   │                         # 查账自动化测试：冒烟 / 异常输入 / 金额准确性（共 22 项）
+│   ├── API.md / openapi.json # 接口文档（含查询解析机制与自动化测试记录）
+│   └── .env.example          # 密钥与模型服务地址模板
 ├── OCR/ocr.py                # 小票识别 / 语音转写模块（已挂到 HTTP 接口）
 ├── database_manager.py       # SQLite 账本、NL2SQL 拦截、预算预警、C++ 聚合入口
 ├── db_init.py                # 建表工具；默认空账本，--with-demo 才插入旧演示记录
@@ -229,7 +240,7 @@ POST {BASE_URL}/ocr/confirm        Body: {"item","money","category","date"}
 | Tomaka729 | 前端界面 | `app.py`、`demo_data.py`（NiceGUI 工作台与图表，PR #1） |
 | ZZ315416 | OCR / ASR 识别模块 | `OCR/ocr.py`（图片与语音识别、结构化草稿） |
 | Cyanova2 | SQLite 持久化、C++ 统计与部署配置 | `database_manager.py`、`statistics.cpp`、`schema.sql`、`Dockerfile`、README 修订 |
-| zheng26-rgb | FastAPI 后端与接口文档 | `fastapi_backend/` 接口实现、`API.md` 初版 |
+| zheng26-rgb | FastAPI 后端、接口文档与自动化测试 | `fastapi_backend/` 接口实现、`API.md`、查账测试脚本、环境变量与部署配置 |
 
 > 分工依据仓库 Git 提交历史归纳；后期全链路整合阶段各模块均有交叉修改。
 
