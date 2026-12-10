@@ -1,4 +1,6 @@
 .workbuddy/
+.cache/
+.slidep/
 venv/
 .venv/
 *.db

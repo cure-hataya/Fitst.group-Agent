@@ -21,7 +21,7 @@
             <Box style={{ flex: 1, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: '20px 18px' }}>
                 <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C', marginBottom: 14 }}>智能能力与数据流</Text>
                 {[
-                    ['01', '输入与识别', '文本 / 小票 / 语音；qwen-plus / qwen3-vl / qwen3-asr，无 Key 走本地规则'],
+                    ['01', '输入与识别', '文本 / 小票 / 语音；qwen-plus / qwen3-vl-plus / qwen3-asr-flash，无 Key 走本地规则'],
                     ['02', '结构化条件', '金额 · 类别 · 商户 · 日期 · 时间范围；模型只解析，不产出数字'],
                     ['03', '本地计算', '总额 · 笔数 · 排行 · 环比均由 SQL / Python 聚合，模型不碰数字'],
                     ['04', '消费端输出', '/api/stats → ECharts 三图；/llm/query → 中文答复'],
