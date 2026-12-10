@@ -18,7 +18,7 @@
             ))}
         </Box>
         <Box style={{ position: 'absolute', bottom: 20, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Text style={{ fontSize: 16, color: '#475569' }}>答辩人：cure-hataya（项目总负责） · 团队 5 人</Text>
+            <Text style={{ fontSize: 16, color: '#475569' }}>汇报与演示：张权准（队长） · 团队 5 人</Text>
             <Text style={{ fontSize: 16, color: '#475569' }}>2026 年 12 月</Text>
         </Box>
     </Box>

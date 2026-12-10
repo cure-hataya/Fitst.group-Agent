@@ -10,6 +10,6 @@
             启动：python run_all.py　·　工作台 http://127.0.0.1:8080/<br />
             状态：本地与远程 main 同步　·　README / 项目文档一致
         </Text>
-        <Text style={{ fontSize: 16, color: '#475569', position: 'absolute', bottom: 20 }}>2026 年 12 月 · 答辩人 cure-hataya</Text>
+        <Text style={{ fontSize: 16, color: '#475569', position: 'absolute', bottom: 20 }}>2026 年 12 月 · 汇报与演示：张权准（队长）</Text>
     </Box>
 </Slide>
